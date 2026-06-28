@@ -1,16 +1,18 @@
 {
- "manifest_version": 3,
- "name" : "Ad Blocker",
-    "version" : "1.0",
-    "description" : "A simple extension modeled to me to block out the ads on the websites I visit often.",
-    
-  "content_scripts": [
-    {
-      "js": ["scripts/content.js"],
-      "matches": [
-        "https://developer.chrome.com/docs/extensions/*",
-        "https://developer.chrome.com/docs/webstore/*"
-      ]
-    }
-  ]
+  "manifest_version": 3,
+  "name": "Ad Blocker",
+  "version": "1.0",
+  "description": "A simple ad blocker extension.",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "declarative_net_request": {
+    "rule_resources":[
+      {
+        "id" : "ruleset_core",
+        "enabled" : true,
+        "path" : "rules.json"
+      }
+    ]
+  }
 }
